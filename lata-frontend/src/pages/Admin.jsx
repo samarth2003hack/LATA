@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { adminFetch, basicAuth, rupees } from "../api.js";
+import OrderDetails from "../components/OrderDetails.jsx";
 
 const INPUT = "mt-1 w-full rounded-lg border border-blush bg-white px-3 py-2";
 // The same rules as AdminOrderService in the backend
@@ -14,6 +15,7 @@ function Admin() {
   const [auth, setAuth] = useState("");
   const [orders, setOrders] = useState([]);
   const [error, setError] = useState("");
+  const [openId, setOpenId] = useState(null);
 
   async function load(nextAuth) {
     setError("");
@@ -131,6 +133,18 @@ function Admin() {
             <p className="mt-2 text-sm font-medium capitalize">
               {order.status.replace("_", " ")} · payment {order.paymentStatus}
             </p>
+            <button
+              className="mt-2 cursor-pointer text-sm text-berry-dark underline"
+              onClick={() =>
+                setOpenId(openId === order.orderId ? null : order.orderId)
+              }
+            >
+              {openId === order.orderId ? "Hide details" : "View details"}
+            </button>
+
+            {openId === order.orderId && (
+              <OrderDetails id={order.orderId} auth={auth} />
+            )}
             <div className="mt-3 flex flex-wrap gap-2">
               {NEXT[order.status]?.map((status) => (
                 <button
