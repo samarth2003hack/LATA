@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router'
+import { Link, useSearchParams } from 'react-router'
 import { getJson, rupees } from '../api.js'
 
 const FILTERS = [
@@ -53,7 +53,7 @@ function Designs() {
 
       <div className="grid">
         {designs?.map((design) => (
-          <article className="card" key={design.designCode}>
+          <Link className="card" key={design.designCode} to={`/designs/${design.designCode}`}>
             <div className="card-image">
               {design.imageUrl
                 ? <img src={design.imageUrl} alt={design.title} />
@@ -64,7 +64,7 @@ function Designs() {
               <p className="muted">{design.serviceName}</p>
               <p className="price">{rupees(design.priceInr)}</p>
             </div>
-          </article>
+          </Link>
         ))}
       </div>
     </>

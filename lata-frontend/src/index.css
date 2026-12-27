@@ -176,3 +176,24 @@ a.button:not(.outline) {
   border-color: var(--berry);
   color: var(--white);
 }
+.details {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 700px) {
+  .details {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.details .card-image {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.price.big {
+  font-size: 1.4rem;
+  margin: 8px 0 16px;
+}
