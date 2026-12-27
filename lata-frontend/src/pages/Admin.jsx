@@ -179,7 +179,12 @@ function Admin() {
             </button>
 
             {openId === order.orderId && (
-              <OrderDetails id={order.orderId} auth={auth} />
+              <OrderDetails
+                id={order.orderId}
+                auth={auth}
+                status={order.status}
+                onPriceChanged={() => load(auth)}
+              />
             )}
             <div className="mt-3 flex flex-wrap gap-2">
               {NEXT[order.status]?.map((status) => (

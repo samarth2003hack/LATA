@@ -18,7 +18,7 @@ public record OrderDetails(
         String notes,
         List<Item> items
 ) {
-    public record Item(String title, String detail, int quantity, BigDecimal unitPriceInr,
+    public record Item(Long itemId, boolean custom, String title, String detail, int quantity, BigDecimal unitPriceInr,
                        String notes, String measurementsFor, Map<String, BigDecimal> measurements) {
 
         static Item from(OrderItem item) {
@@ -36,7 +36,7 @@ public record OrderDetails(
                 detail = design != null ? design.getDesignCode() : null;
             }
 
-            return new Item(title, detail, item.getQuantity(), item.getUnitPriceInr(),
+            return new Item(item.getId(), variant == null, title, detail, item.getQuantity(), item.getUnitPriceInr(),
                     item.getCustomizationNotes(),
                     profile != null ? profile.getProfileName() : null,
                     profile != null ? measurementsOf(profile) : Map.of());

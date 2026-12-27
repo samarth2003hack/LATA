@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 import com.lata.backend.dto.OrderDetails;
 
+import java.math.BigDecimal;
 import java.util.*;
 
 @Service
@@ -61,6 +62,32 @@ public class AdminOrderService {
         if ("cancelled".equals(newStatus)) {
             returnStock(orderId);
         }
+    }
+
+    // Service prices are only a starting point until the shop has seen the item
+    @Transactional
+    public void changePrice(Long orderId, Long itemId, BigDecimal unitPriceInr) {
+        // Lock the order so its status can't change while the price is saved
+        CustomerOrder order = orderRepository.findForUpdate(orderId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Order not found: " + orderId));
+
+        if (!NEXT.containsKey(order.getStatus())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "The price of a " + order.getStatus() + " order cannot change");
+        }
+
+        OrderItem item = itemRepository.findById(itemId)
+                .filter(i -> i.getOrder().getId().equals(orderId))
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Item not found in this order"));
+
+        if (item.getVariant() != null) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "Ready-made prices cannot be changed here");
+        }
+
+        item.changePrice(unitPriceInr);
     }
 
     private void returnStock(Long orderId) {

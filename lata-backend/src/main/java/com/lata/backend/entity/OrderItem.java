@@ -56,6 +56,10 @@ public class OrderItem {
     @Column(name = "updated_at", insertable = false, updatable = false)
     private Instant updatedAt;
 
+    public void changePrice(BigDecimal unitPriceInr) {
+        this.unitPriceInr = unitPriceInr;
+    }
+
     public static OrderItem rtw(CustomerOrder order, ProductVariant variant, int quantity) {
         OrderItem item = new OrderItem();
         item.order = order;
