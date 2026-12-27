@@ -1,27 +1,52 @@
-import { useState } from 'react'
-import { adminFetch, basicAuth, rupees } from '../api.js'
+import { useState } from "react";
+import { adminFetch, basicAuth, rupees } from "../api.js";
 
-const INPUT = 'mt-1 w-full rounded-lg border border-blush bg-white px-3 py-2'
+const INPUT = "mt-1 w-full rounded-lg border border-blush bg-white px-3 py-2";
+// The same rules as AdminOrderService in the backend
+const NEXT = {
+  pending: ["confirmed", "cancelled"],
+  confirmed: ["in_progress", "ready", "cancelled"],
+  in_progress: ["ready", "cancelled"],
+  ready: ["delivered", "cancelled"],
+};
 
 function Admin() {
-  const [auth, setAuth] = useState('')
-  const [orders, setOrders] = useState([])
-  const [error, setError] = useState('')
+  const [auth, setAuth] = useState("");
+  const [orders, setOrders] = useState([]);
+  const [error, setError] = useState("");
 
   async function load(nextAuth) {
-    setError('')
+    setError("");
     try {
-      setOrders(await adminFetch('/api/admin/orders', nextAuth))
-      setAuth(nextAuth)
+      setOrders(await adminFetch("/api/admin/orders", nextAuth));
+      setAuth(nextAuth);
     } catch (err) {
-      setError(err.message)
+      setError(err.message);
     }
   }
 
   function handleLogin(event) {
-    event.preventDefault()
-    const form = new FormData(event.currentTarget)
-    load(basicAuth(form.get('email'), form.get('password')))
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    load(basicAuth(form.get("email"), form.get("password")));
+  }
+  async function changeStatus(id, status) {
+    if (
+      status === "cancelled" &&
+      !window.confirm(`Cancel order #${id}? This cannot be undone.`)
+    ) {
+      return;
+    }
+    try {
+      await adminFetch(`/api/admin/orders/${id}/status`, auth, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status }),
+      });
+      await load(auth);
+    } catch (err) {
+      setError(err.message);
+    }
   }
 
   if (!auth) {
@@ -30,16 +55,34 @@ function Admin() {
         <h1 className="page-title">Admin sign in</h1>
         <label className="block text-sm">
           Email
-          <input className={INPUT} name="email" type="email" autoComplete="username" required />
+          <input
+            className={INPUT}
+            name="email"
+            type="email"
+            autoComplete="username"
+            required
+          />
         </label>
         <label className="block text-sm">
           Password
-          <input className={INPUT} name="password" type="password" autoComplete="current-password" required />
+          <input
+            className={INPUT}
+            name="password"
+            type="password"
+            autoComplete="current-password"
+            required
+          />
         </label>
-        {error && <p className="text-berry-dark" role="alert">{error}</p>}
-        <button className="button w-full" type="submit">Sign in</button>
+        {error && (
+          <p className="text-berry-dark" role="alert">
+            {error}
+          </p>
+        )}
+        <button className="button w-full" type="submit">
+          Sign in
+        </button>
       </form>
-    )
+    );
   }
 
   return (
@@ -47,32 +90,65 @@ function Admin() {
       <div className="mb-4 flex items-center justify-between gap-3">
         <h1>Orders</h1>
         <div className="flex gap-2">
-          <button className="chip" onClick={() => load(auth)}>Refresh</button>
-          <button className="chip" onClick={() => { setAuth(''); setOrders([]) }}>Sign out</button>
+          <button className="chip" onClick={() => load(auth)}>
+            Refresh
+          </button>
+          <button
+            className="chip"
+            onClick={() => {
+              setAuth("");
+              setOrders([]);
+            }}
+          >
+            Sign out
+          </button>
         </div>
       </div>
 
-      {error && <p className="mb-3 text-berry-dark" role="alert">{error}</p>}
+      {error && (
+        <p className="mb-3 text-berry-dark" role="alert">
+          {error}
+        </p>
+      )}
       {orders.length === 0 && <p>No orders yet.</p>}
 
       <ul className="space-y-3">
         {orders.map((order) => (
-          <li className="rounded-2xl border border-blush bg-white p-4" key={order.orderId}>
+          <li
+            className="rounded-2xl border border-blush bg-white p-4"
+            key={order.orderId}
+          >
             <div className="flex justify-between gap-3">
-              <h3>#{order.orderId} · {order.customerName}</h3>
+              <h3>
+                #{order.orderId} · {order.customerName}
+              </h3>
               <p className="price">{rupees(order.totalInr)}</p>
             </div>
             <p className="muted">
-              {order.customerPhone} · {new Date(order.createdAt).toLocaleString('en-IN')}
+              {order.customerPhone} ·{" "}
+              {new Date(order.createdAt).toLocaleString("en-IN")}
             </p>
             <p className="mt-2 text-sm font-medium capitalize">
-              {order.status.replace('_', ' ')} · payment {order.paymentStatus}
+              {order.status.replace("_", " ")} · payment {order.paymentStatus}
             </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {NEXT[order.status]?.map((status) => (
+                <button
+                  key={status}
+                  className="chip capitalize"
+                  onClick={() => changeStatus(order.orderId, status)}
+                >
+                  {status === "cancelled"
+                    ? "Cancel order"
+                    : `Mark ${status.replace("_", " ")}`}
+                </button>
+              ))}
+            </div>
           </li>
         ))}
       </ul>
     </>
-  )
+  );
 }
 
-export default Admin
+export default Admin;
