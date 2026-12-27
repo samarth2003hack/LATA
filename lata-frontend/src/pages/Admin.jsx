@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { adminFetch, basicAuth, rupees } from "../api.js";
 import OrderDetails from "../components/OrderDetails.jsx";
+import DesignPhotos from '../components/DesignPhotos.jsx'
 
 const INPUT = "mt-1 w-full rounded-lg border border-blush bg-white px-3 py-2";
 // The same rules as AdminOrderService in the backend
@@ -106,7 +107,7 @@ function Admin() {
           </button>
         </div>
       </div>
-
+            <DesignPhotos auth={auth} />
       {error && (
         <p className="mb-3 text-berry-dark" role="alert">
           {error}
