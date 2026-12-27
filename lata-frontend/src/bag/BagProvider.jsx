@@ -44,11 +44,16 @@ function BagProvider({ children }) {
       ),
     );
   }
+  function clearBag() {
+    setItems([]);
+  }
 
   const count = items.reduce((sum, i) => sum + i.quantity, 0);
 
   return (
-    <BagContext value={{ items, count, addItem, removeItem, changeQuantity }}>
+    <BagContext
+      value={{ items, count, addItem, removeItem, changeQuantity, clearBag }}
+    >
       {children}
     </BagContext>
   );

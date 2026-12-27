@@ -1,19 +1,23 @@
-import { Link } from 'react-router'
-import { rupees } from '../api.js'
-import { useBag } from '../bag/useBag.js'
+import { Link } from "react-router";
+import { rupees } from "../api.js";
+import { useBag } from "../bag/useBag.js";
 
-const STEPPER = 'h-8 w-8 cursor-pointer rounded-full border border-blush disabled:opacity-40'
+const STEPPER =
+  "h-8 w-8 cursor-pointer rounded-full border border-blush disabled:opacity-40";
 
 function Bag() {
-  const { items, removeItem, changeQuantity } = useBag()
-  const total = items.reduce((sum, i) => sum + i.priceInr * i.quantity, 0)
+  const { items, removeItem, changeQuantity } = useBag();
+  const total = items.reduce((sum, i) => sum + i.priceInr * i.quantity, 0);
 
   if (items.length === 0) {
     return (
       <p>
-        Your bag is empty. <Link className="text-berry-dark underline" to="/designs">Browse designs</Link>
+        Your bag is empty.{" "}
+        <Link className="text-berry-dark underline" to="/designs">
+          Browse designs
+        </Link>
       </p>
-    )
+    );
   }
 
   return (
@@ -22,13 +26,18 @@ function Bag() {
 
       <ul className="space-y-3">
         {items.map((item) => (
-          <li className="rounded-2xl border border-blush bg-white p-4" key={item.key}>
+          <li
+            className="rounded-2xl border border-blush bg-white p-4"
+            key={item.key}
+          >
             <div className="flex justify-between gap-3">
               <div>
                 <h3>{item.title}</h3>
                 <p className="muted">{item.designCode}</p>
                 {item.measurements && (
-                  <p className="muted">Measurements: {item.measurements.profileName}</p>
+                  <p className="muted">
+                    Measurements: {item.measurements.profileName}
+                  </p>
                 )}
                 {item.notes && <p className="muted">Note: {item.notes}</p>}
               </div>
@@ -68,8 +77,11 @@ function Bag() {
         <span>Total</span>
         <span>{rupees(total)}</span>
       </p>
+      <Link className="button mt-4 w-full text-center" to="/checkout">
+        Proceed to checkout
+      </Link>
     </>
-  )
+  );
 }
 
-export default Bag
+export default Bag;

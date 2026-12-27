@@ -15,3 +15,16 @@ export function rupees(amount) {
     maximumFractionDigits: 0,
   }).format(amount)
 }
+export async function postJson(path, body) {
+  const response = await fetch(API_URL + path, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) {
+    const fields = Object.values(data.errors ?? {}).join(', ')
+    throw new Error(fields || data.detail || 'We could not place your order. Please try again.')
+  }
+  return data
+}
