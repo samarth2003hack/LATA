@@ -38,4 +38,6 @@ public interface ProductVariantRepository extends JpaRepository<ProductVariant, 
             """)
     int reserveStock(@Param("id") Long id,
                      @Param("quantity") int quantity);
+
+    java.util.Optional<ProductVariant> findBySku(String sku);
 }
