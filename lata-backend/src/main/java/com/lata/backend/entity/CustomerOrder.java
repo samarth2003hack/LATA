@@ -64,6 +64,10 @@ public class CustomerOrder {
 
     private String notes;
 
+    // Google account that placed the order; empty for guest orders
+    @Column(name = "account_id")
+    private String accountId;
+
     @Column(name = "created_at", insertable = false, updatable = false)
     private Instant createdAt;
 
@@ -81,6 +85,10 @@ public class CustomerOrder {
         this.shipPincode = shipPincode;
         this.notes = notes;
     }
+    public void assignAccount(String accountId) {
+        this.accountId = accountId;
+    }
+
     public void updateStatus(String newStatus) {
         this.status = newStatus;
     }

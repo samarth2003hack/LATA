@@ -5,11 +5,12 @@ const LINKS = [
   { to: '/designs', label: 'Custom' },
   { to: '/shop', label: 'Shop' },
   { to: '/bag', label: 'Bag' },
+  { to: '/account', label: 'Account' },
 ]
 
 function BottomNav() {
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-blush bg-white md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-10 grid grid-cols-5 border-t border-blush bg-white md:hidden">
       {LINKS.map((link) => (
         <NavLink
           key={link.to}

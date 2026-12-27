@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { postJson, rupees } from '../api.js'
+import { useAuth } from '../auth/useAuth.js'
 import { useBag } from '../bag/useBag.js'
 
 const INPUT = 'mt-1 w-full rounded-lg border border-blush bg-white px-3 py-2'
 
 function Checkout() {
   const { items, clearBag } = useBag()
+  const { token, signOut } = useAuth()
   const [delivery, setDelivery] = useState('pickup')
   const [sending, setSending] = useState(false)
   const [error, setError] = useState('')
@@ -21,7 +23,7 @@ function Checkout() {
     setSending(true)
     setError('')
     try {
-      const placed = await postJson('/api/orders', {
+      const placed = await postJson(token ? '/api/me/orders' : '/api/orders', {
         customer: {
           fullName: text('fullName'),
           phone: `+91${text('phone')}`,
@@ -36,12 +38,17 @@ function Checkout() {
         items: items.map(({ type, designCode, sku, quantity, notes, measurements }) => ({
           type, designCode, sku, quantity, notes, measurements,
         })),
-      })
+      }, token)
       setOrder(placed)
       clearBag()
     } catch (err) {
-      // fetch throws a TypeError when the server cannot be reached
-      setError(err instanceof TypeError ? 'No connection. Please try again.' : err.message)
+      if (err.status === 401) {
+        signOut()
+        setError('Your sign-in expired. Sign in again, or place the order as a guest.')
+      } else {
+        // fetch throws a TypeError when the server cannot be reached
+        setError(err instanceof TypeError ? 'No connection. Please try again.' : err.message)
+      }
     } finally {
       setSending(false)
     }
@@ -52,7 +59,9 @@ function Checkout() {
       <section className="hero">
         <h1>Thank you!</h1>
         <p>Your order number is #{order.orderId}. Pay {rupees(order.totalInr)} in cash.</p>
-        <Link className="button" to="/">Back to home</Link>
+        <Link className="button" to={token ? '/account' : '/'}>
+          {token ? 'Track in My Orders' : 'Back to home'}
+        </Link>
       </section>
     )
   }
@@ -64,6 +73,11 @@ function Checkout() {
   return (
     <form className="mx-auto max-w-md space-y-3" onSubmit={handleSubmit}>
       <h1 className="page-title">Checkout</h1>
+      <p className="muted">
+        {token
+          ? 'You are signed in, so you can track this order in My Orders.'
+          : <><Link className="text-berry-dark underline" to="/account">Sign in</Link> to track this order, or continue as a guest.</>}
+      </p>
 
       <label className="block text-sm">
         Full name

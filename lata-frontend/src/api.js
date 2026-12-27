@@ -14,19 +14,39 @@ export function rupees(amount) {
     maximumFractionDigits: 0,
   }).format(amount)
 }
-export async function postJson(path, body) {
+// Pass a token to send the request as a signed-in customer
+export async function postJson(path, body, token) {
   const response = await fetch(API_URL + path, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json',
+      ...(token && { Authorization: `Bearer ${token}` }),
+    },
     body: JSON.stringify(body),
   })
   const data = await response.json().catch(() => ({}))
   if (!response.ok) {
     const fields = Object.values(data.errors ?? {}).join(', ')
-    throw new Error(fields || data.detail || 'We could not place your order. Please try again.')
+    const error = new Error(fields || data.detail || 'We could not place your order. Please try again.')
+    error.status = response.status
+    throw error
   }
   return data
 }
+// Requests made by a signed-in customer
+export async function userFetch(path, token, signal) {
+  const response = await fetch(API_URL + path, {
+    signal,
+    headers: { Authorization: `Bearer ${token}` },
+  })
+  if (!response.ok) {
+    const error = new Error(`Request failed: ${response.status}`)
+    error.status = response.status
+    throw error
+  }
+  return response.json()
+}
+
 export function basicAuth(email, password) {
   const bytes = new TextEncoder().encode(`${email}:${password}`)
   return `Basic ${btoa(String.fromCharCode(...bytes))}`
