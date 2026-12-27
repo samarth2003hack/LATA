@@ -4,6 +4,10 @@ import com.lata.backend.service.DesignImageService;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
+import com.lata.backend.dto.NewDesign;
+import com.lata.backend.service.DesignAdminService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 
 import java.io.IOException;
 import java.util.Map;
@@ -13,9 +17,17 @@ import java.util.Map;
 public class AdminDesignController {
 
     private final DesignImageService images;
+    private final DesignAdminService designs;
 
-    public AdminDesignController(DesignImageService images) {
+    public AdminDesignController(DesignImageService images, DesignAdminService designs) {
         this.images = images;
+        this.designs = designs;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public void create(@Valid @RequestBody NewDesign request) {
+        designs.create(request);
     }
 
     @PostMapping(value = "/{code}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
