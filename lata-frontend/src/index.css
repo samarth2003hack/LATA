@@ -154,3 +154,25 @@ a.button:not(.outline) {
 .price {
   font-weight: 600;
 }
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  font: 500 0.85rem var(--sans);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--blush);
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--berry);
+  border-color: var(--berry);
+  color: var(--white);
+}
