@@ -1,0 +1,100 @@
+:root {
+  --canvas: #fdf5f7;
+  --blush: #f8dce4;
+  --white: #ffffff;
+  --berry: #c84b7a;
+  --berry-dark: #a93863;
+  --ink: #2a151d;
+  --muted: #7a6269;
+
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  line-height: 1.15;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  padding: 12px;
+  text-align: center;
+  background: var(--white);
+  border-bottom: 1px solid var(--blush);
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.hero {
+  background: var(--blush);
+  border-radius: var(--radius);
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.button {
+  font: 600 0.95rem var(--sans);
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--berry);
+  background: var(--berry);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--berry-dark);
+}
+
+.button.outline {
+  background: transparent;
+  color: var(--berry-dark);
+}
+
+.button.outline:hover {
+  background: var(--white);
+}
