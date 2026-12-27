@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useSearchParams } from "react-router";
+import { Link, useSearchParams } from "react-router";
 import { getJson } from "../api.js";
 import DesignCard from "../components/DesignCard.jsx";
 
@@ -35,6 +35,12 @@ function Designs() {
   return (
     <>
       <h1 className="page-title">Bridal &amp; Custom</h1>
+      <p className="mb-3">
+        Have your own saree?{" "}
+        <Link className="text-berry-dark underline" to="/services">
+          See pico, fall and other work
+        </Link>
+      </p>
 
       <div className="chips">
         {FILTERS.map((filter) => (

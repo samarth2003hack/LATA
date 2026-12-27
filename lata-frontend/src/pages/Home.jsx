@@ -37,6 +37,10 @@ function Home() {
             <Icon name="hanger" />
             Ready to Wear
           </Link>
+          <Link className="button outline inline-flex items-center gap-2" to="/services">
+            <Icon name="heart" />
+            Work on Your Saree
+          </Link>
         </div>
       </section>
 

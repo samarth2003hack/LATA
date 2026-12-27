@@ -35,7 +35,9 @@ function Bag() {
               <div>
                 <h3>{item.title}</h3>
                 <p className="muted">
-                  {item.designCode ?? `${item.color} · ${item.size}`}
+                  {item.serviceId
+                    ? "Your own item · starting price"
+                    : (item.designCode ?? `${item.color} · ${item.size}`)}
                 </p>
                 {item.measurements && (
                   <p className="muted">
