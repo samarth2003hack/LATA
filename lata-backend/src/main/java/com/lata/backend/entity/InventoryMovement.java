@@ -59,4 +59,12 @@ public class InventoryMovement {
         movement.note = "Cancelled order " + item.getOrder().getId();
         return movement;
     }
+    public static InventoryMovement restock(ProductVariant variant, int quantity) {
+        InventoryMovement movement = new InventoryMovement();
+        movement.variant = variant;
+        movement.movementType = "restock";
+        movement.qtyChange = quantity;
+        movement.note = "Added from admin page";
+        return movement;
+    }
 }
