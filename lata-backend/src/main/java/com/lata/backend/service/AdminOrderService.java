@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import com.lata.backend.dto.OrderDetails;
 
 import java.util.*;
 
@@ -32,6 +33,13 @@ public class AdminOrderService {
     public List<OrderSummary> getOrders(String status) {
         String filter = (status == null || status.isBlank()) ? null : status;
         return orderRepository.findSummaries(filter);
+    }
+    @Transactional(readOnly = true)
+    public OrderDetails getOrder(Long orderId) {
+        CustomerOrder order = orderRepository.findById(orderId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Order not found: " + orderId));
+        return OrderDetails.from(order, itemRepository.findByOrderId(orderId));
     }
 
     @Transactional

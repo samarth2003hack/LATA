@@ -27,3 +27,21 @@ export async function postJson(path, body) {
   }
   return data
 }
+export function basicAuth(email, password) {
+  const bytes = new TextEncoder().encode(`${email}:${password}`)
+  return `Basic ${btoa(String.fromCharCode(...bytes))}`
+}
+
+export async function adminFetch(path, auth, options = {}) {
+  const response = await fetch(API_URL + path, {
+    ...options,
+    credentials: 'omit', // stops the browser from saving the password
+    headers: { ...options.headers, Authorization: auth },
+  })
+  if (response.status === 401) throw new Error('Wrong email or password')
+  if (response.status === 403) throw new Error('This account cannot open the admin page')
+  if (response.status === 204) return null
+  const data = await response.json().catch(() => ({}))
+  if (!response.ok) throw new Error(data.detail || `Request failed: ${response.status}`)
+  return data
+}
