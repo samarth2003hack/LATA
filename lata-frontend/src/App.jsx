@@ -11,6 +11,7 @@ import BottomNav from "./components/BottomNav.jsx";
 import Admin from "./pages/Admin.jsx";
 import Account from "./pages/Account.jsx";
 import Icon from "./components/Icon.jsx";
+import Services from "./pages/Services.jsx";
 
 function App() {
   const { count } = useBag();
@@ -20,6 +21,7 @@ function App() {
         <nav className="absolute left-4 top-1/2 hidden -translate-y-1/2 gap-4 text-sm font-medium md:flex">
           <Link to="/designs">Bridal &amp; Custom</Link>
           <Link to="/shop">Shop</Link>
+          <Link to="/services">Services</Link>
           <Link to="/account">Account</Link>
         </nav>
         <Link
@@ -45,6 +47,7 @@ function App() {
           <Route path="/designs" element={<Designs />} />
           <Route path="/designs/:code" element={<DesignDetails />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/services" element={<Services />} />
           <Route path="/bag" element={<Bag />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/shop/:id" element={<ProductDetails />} />
