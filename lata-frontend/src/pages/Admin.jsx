@@ -4,6 +4,7 @@ import OrderDetails from "../components/OrderDetails.jsx";
 import DesignPhotos from "../components/DesignPhotos.jsx";
 import StockManager from "../components/StockManager.jsx";
 import AddDesign from "../components/AddDesign.jsx";
+import EditDesigns from "../components/EditDesigns.jsx";
 
 const INPUT = "mt-1 w-full rounded-lg border border-blush bg-white px-3 py-2";
 // The same rules as AdminOrderService in the backend
@@ -115,6 +116,11 @@ function Admin() {
         onCreated={() => setDesignsVersion((v) => v + 1)}
       />
       <DesignPhotos key={designsVersion} auth={auth} />
+      <EditDesigns
+        auth={auth}
+        version={designsVersion}
+        onChanged={() => setDesignsVersion((v) => v + 1)}
+      />
       <StockManager auth={auth} />
       {error && (
         <p className="mb-3 text-berry-dark" role="alert">
