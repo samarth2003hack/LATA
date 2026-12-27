@@ -14,6 +14,8 @@ import java.util.Optional;
 public interface CustomerOrderRepository extends JpaRepository<CustomerOrder, Long> {
     List<CustomerOrder> findByAccountIdOrderByCreatedAtDesc(String accountId);
 
+    long countByCustomerIdAndStatus(Long customerId, String status);
+
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("select o from CustomerOrder o where o.id = :id")
     Optional<CustomerOrder> findForUpdate(@Param("id") Long id);
