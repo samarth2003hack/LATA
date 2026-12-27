@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { getJson, rupees } from '../api.js'
 import { useBag } from '../bag/useBag.js'
+import Icon from '../components/Icon.jsx'
 
 function ProductDetails() {
   const { id } = useParams()
@@ -90,7 +91,7 @@ function ProductDetails() {
         {selected.fewLeft && <p className="mb-3 text-sm text-berry-dark">Only a few left</p>}
 
         <button
-          className="button disabled:opacity-40"
+          className="button inline-flex items-center gap-2 disabled:opacity-40"
           disabled={!selected.inStock}
           onClick={() => {
             addItem({
@@ -105,6 +106,7 @@ function ProductDetails() {
             setAdded(true)
           }}
         >
+          <Icon name="bag" />
           {selected.inStock ? 'Add to bag' : 'Sold out'}
         </button>
 

@@ -4,6 +4,7 @@ import { getJson, rupees } from "../api.js";
 import { useBag } from "../bag/useBag.js";
 import MeasurementFields from "../components/MeasurementFields.jsx";
 import { readMeasurements } from "../measurements.js";
+import Icon from "../components/Icon.jsx";
 
 const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER;
 
@@ -89,17 +90,19 @@ function DesignDetails() {
           </label>
 
           <div className="flex flex-wrap gap-3 mt-4">
-            <button className="button" type="submit">
+            <button className="button inline-flex items-center gap-2" type="submit">
+              <Icon name="bag" />
               Add to bag
             </button>
 
             {WHATSAPP && (
               <a
-                className="button outline"
+                className="button outline inline-flex items-center gap-2"
                 href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`}
                 target="_blank"
                 rel="noreferrer"
               >
+                <Icon name="chat" />
                 Ask on WhatsApp
               </a>
             )}
