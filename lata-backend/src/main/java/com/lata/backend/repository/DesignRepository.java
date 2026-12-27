@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface DesignRepository extends JpaRepository<Design, Long> {
+    boolean existsByDesignCode(String designCode);
 
     @EntityGraph(attributePaths = "service")
     @Query("""

@@ -50,4 +50,15 @@ public class Design {
     public void changeImage(String imageUrl) {
         this.imageUrl = imageUrl;
     }
+    public static Design create(String designCode, TailoringService service, String title,
+                                String description, BigDecimal priceInr, boolean featured) {
+        Design design = new Design();
+        design.designCode = designCode;
+        design.service = service;
+        design.title = title;
+        design.description = description;
+        design.priceInr = priceInr;
+        design.featured = featured;
+        return design;
+    }
 }
