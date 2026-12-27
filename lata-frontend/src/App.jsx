@@ -6,6 +6,7 @@ import DesignDetails from "./pages/DesignDetails.jsx";
 import { useBag } from "./bag/useBag.js";
 import Bag from "./pages/Bag.jsx";
 import Checkout from "./pages/Checkout.jsx";
+import ProductDetails from "./pages/ProductDetails.jsx";
 
 function App() {
   const { count } = useBag();
@@ -31,6 +32,7 @@ function App() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/bag" element={<Bag />} />
           <Route path="/checkout" element={<Checkout />} />
+          <Route path="/shop/:id" element={<ProductDetails />} />
         </Routes>
       </main>
     </>
