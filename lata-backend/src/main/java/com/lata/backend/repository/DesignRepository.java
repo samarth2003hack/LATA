@@ -11,7 +11,8 @@ import java.util.Optional;
 
 public interface DesignRepository extends JpaRepository<Design, Long> {
     boolean existsByDesignCode(String designCode);
-
+    Optional<Design> findByDesignCode(String designCode);
+    List<Design> findAllByOrderByDesignCode();
     @EntityGraph(attributePaths = "service")
     @Query("""
             select d from Design d
