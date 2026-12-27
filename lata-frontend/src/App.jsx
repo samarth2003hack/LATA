@@ -8,6 +8,7 @@ import Bag from "./pages/Bag.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
 import BottomNav from "./components/BottomNav.jsx";
+import Admin from "./pages/Admin.jsx";
 
 function App() {
   const { count } = useBag();
@@ -38,6 +39,7 @@ function App() {
           <Route path="/bag" element={<Bag />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/shop/:id" element={<ProductDetails />} />
+          <Route path="/admin" element={<Admin />} />
         </Routes>
       </main>
       <BottomNav />
