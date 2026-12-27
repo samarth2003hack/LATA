@@ -35,4 +35,12 @@ public class Product {
 
     @Column(name = "updated_at", insertable = false, updatable = false)
     private Instant updatedAt;
+
+    public static Product create(String name, String category, String description) {
+        Product product = new Product();
+        product.name = name;
+        product.category = category;
+        product.description = description;
+        return product;
+    }
 }
