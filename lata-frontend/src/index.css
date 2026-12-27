@@ -1,3 +1,16 @@
+@import "tailwindcss";
+
+/* Lets Tailwind use your colours: bg-berry, text-ink, font-serif */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-blush: var(--blush);
+  --color-berry: var(--berry);
+  --color-berry-dark: var(--berry-dark);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+}
 :root {
   --canvas: #fdf5f7;
   --blush: #f8dce4;
@@ -12,11 +25,11 @@
   --radius: 16px;
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+@layer components {
+
+h1 { font-size: 2rem; }
+h3 { font-size: 1.15rem; }
+h1, h3 { font-weight: 700; }
 
 body {
   background: var(--canvas);
@@ -196,4 +209,5 @@ a.button:not(.outline) {
 .price.big {
   font-size: 1.4rem;
   margin: 8px 0 16px;
+}
 }
