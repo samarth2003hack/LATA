@@ -47,4 +47,16 @@ public class ProductVariant {
 
     @Column(name = "updated_at", insertable = false, updatable = false)
     private Instant updatedAt;
+    public static ProductVariant create(Product product, String sku, String size,
+                                        String color, BigDecimal priceInr, int stockQty) {
+        ProductVariant variant = new ProductVariant();
+        variant.product = product;
+        variant.sku = sku;
+        variant.size = size;
+        variant.color = color;
+        variant.priceInr = priceInr;
+        variant.stockQty = stockQty;
+        variant.reorderLevel = 2;
+        return variant;
+    }
 }
