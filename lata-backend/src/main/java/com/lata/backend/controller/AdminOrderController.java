@@ -4,6 +4,8 @@ import com.lata.backend.dto.OrderSummary;
 import com.lata.backend.service.AdminOrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import com.lata.backend.dto.OrderDetails;
+
 
 import java.util.List;
 
@@ -18,6 +20,10 @@ public class AdminOrderController {
     public List<OrderSummary> getOrders(
             @RequestParam(required = false) String status) {
         return adminOrderService.getOrders(status);
+    }
+    @GetMapping("/{id}")
+    public OrderDetails getOrder(@PathVariable Long id) {
+        return adminOrderService.getOrder(id);
     }
 
     public record StatusUpdate(@jakarta.validation.constraints.NotBlank String status) {}
