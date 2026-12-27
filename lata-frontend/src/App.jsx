@@ -7,12 +7,17 @@ import { useBag } from "./bag/useBag.js";
 import Bag from "./pages/Bag.jsx";
 import Checkout from "./pages/Checkout.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
+import BottomNav from "./components/BottomNav.jsx";
 
 function App() {
   const { count } = useBag();
   return (
     <>
       <header className="topbar">
+        <nav className="absolute left-4 top-1/2 hidden -translate-y-1/2 gap-4 text-sm font-medium md:flex">
+          <Link to="/designs">Bridal &amp; Custom</Link>
+          <Link to="/shop">Shop</Link>
+        </nav>
         <Link
           to="/bag"
           className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-berry px-3 py-1 text-sm font-medium text-white"
@@ -24,7 +29,7 @@ function App() {
         </Link>
       </header>
 
-      <main className="page">
+      <main className="page pb-24 md:pb-4">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/designs" element={<Designs />} />
@@ -35,6 +40,7 @@ function App() {
           <Route path="/shop/:id" element={<ProductDetails />} />
         </Routes>
       </main>
+      <BottomNav />
     </>
   );
 }
