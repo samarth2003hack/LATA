@@ -46,4 +46,8 @@ public class Design {
 
     @Column(name = "updated_at", insertable = false, updatable = false)
     private Instant updatedAt;
+
+    public void changeImage(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
 }
