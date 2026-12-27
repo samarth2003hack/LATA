@@ -1,66 +1,89 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router'
-import { getJson, rupees } from '../api.js'
+import { useEffect, useState } from "react";
+import { Link, useParams } from "react-router";
+import { getJson, rupees } from "../api.js";
+import { useBag } from "../bag/useBag.js";
 
-const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER
+const WHATSAPP = import.meta.env.VITE_WHATSAPP_NUMBER;
 
 function DesignDetails() {
-  const { code } = useParams()
-  const [result, setResult] = useState(null)
+  const { code } = useParams();
+  const { addItem } = useBag();
+  const [result, setResult] = useState(null);
 
   useEffect(() => {
-    const controller = new AbortController()
+    const controller = new AbortController();
 
     getJson(`/api/designs/${encodeURIComponent(code)}`, controller.signal)
       .then((design) => setResult({ code, design }))
       .catch((err) => {
-        if (err.name !== 'AbortError') setResult({ code, error: true })
-      })
+        if (err.name !== "AbortError") setResult({ code, error: true });
+      });
 
-    return () => controller.abort()
-  }, [code])
+    return () => controller.abort();
+  }, [code]);
 
-  const current = result?.code === code ? result : null
+  const current = result?.code === code ? result : null;
 
-  if (!current) return <p>Loading design...</p>
+  if (!current) return <p>Loading design...</p>;
   if (current.error) {
     return (
       <p>
         We couldn't load this design. <Link to="/designs">See all designs</Link>
       </p>
-    )
+    );
   }
 
-  const { design } = current
-  const message = `Hi LATA, I'm interested in design ${design.designCode} (${design.title}).`
+  const { design } = current;
+  const message = `Hi LATA, I'm interested in design ${design.designCode} (${design.title}).`;
 
   return (
     <article className="details">
       <div className="card-image">
-        {design.imageUrl
-          ? <img src={design.imageUrl} alt={design.title} />
-          : <span>{design.designCode}</span>}
+        {design.imageUrl ? (
+          <img src={design.imageUrl} alt={design.title} />
+        ) : (
+          <span>{design.designCode}</span>
+        )}
       </div>
 
       <div>
         <h1>{design.title}</h1>
-        <p className="muted">{design.serviceName} · {design.designCode}</p>
+        <p className="muted">
+          {design.serviceName} · {design.designCode}
+        </p>
         <p className="price big">{rupees(design.priceInr)}</p>
         {design.description && <p>{design.description}</p>}
 
-        {WHATSAPP && (
-          <a
+        <div className="flex flex-wrap gap-3 mt-4">
+          <button
             className="button"
-            href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`}
-            target="_blank"
-            rel="noreferrer"
+            onClick={() =>
+              addItem({
+                key: `custom-${design.designCode}`,
+                type: "custom",
+                designCode: design.designCode,
+                title: design.title,
+                priceInr: design.priceInr,
+              })
+            }
           >
-            Ask on WhatsApp
-          </a>
-        )}
+            Add to bag
+          </button>
+
+          {WHATSAPP && (
+            <a
+              className="button outline"
+              href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Ask on WhatsApp
+            </a>
+          )}
+        </div>
       </div>
     </article>
-  )
+  );
 }
 
-export default DesignDetails
+export default DesignDetails;
