@@ -10,6 +10,9 @@ import org.springframework.data.jpa.repository.Modifying;
 import java.util.List;
 
 public interface ProductVariantRepository extends JpaRepository<ProductVariant, Long> {
+    @Modifying
+    @Query("update ProductVariant v set v.stockQty = v.stockQty + :quantity where v.id = :id")
+    int releaseStock(@Param("id") Long id, @Param("quantity") int quantity);
 
     @EntityGraph(attributePaths = "product")
     @Query("""
