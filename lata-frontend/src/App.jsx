@@ -1,19 +1,21 @@
+import { Link, Route, Routes } from 'react-router'
+import Home from './pages/Home.jsx'
+import Designs from './pages/Designs.jsx'
+import Shop from './pages/Shop.jsx'
+
 function App() {
   return (
     <>
       <header className="topbar">
-        <span className="wordmark">LATA</span>
+        <Link className="wordmark" to="/">LATA</Link>
       </header>
 
       <main className="page">
-        <section className="hero">
-          <h1>Crafted to Make You Shine</h1>
-          <p>Bridal blouses, Aari work, embroidery and ready-to-wear.</p>
-          <div className="actions">
-            <button className="button">Bridal &amp; Custom</button>
-            <button className="button outline">Ready to Wear</button>
-          </div>
-        </section>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/designs" element={<Designs />} />
+          <Route path="/shop" element={<Shop />} />
+        </Routes>
       </main>
     </>
   )

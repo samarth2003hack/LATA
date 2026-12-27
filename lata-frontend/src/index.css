@@ -98,3 +98,15 @@ h1, h2, h3 {
 .button.outline:hover {
   background: var(--white);
 }
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.button {
+  display: inline-block;
+}
+
+a.button:not(.outline) {
+  color: var(--white);
+}
