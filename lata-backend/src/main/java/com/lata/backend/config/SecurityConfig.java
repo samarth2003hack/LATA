@@ -31,6 +31,7 @@ public class SecurityConfig {
                                 "/api/services", "/api/designs/**", "/api/products/**")
                         .permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/orders").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers("/api/admin/**").hasAnyRole("OWNER", "STAFF")
                         .anyRequest().denyAll())
