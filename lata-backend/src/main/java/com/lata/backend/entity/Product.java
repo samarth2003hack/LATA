@@ -43,4 +43,7 @@ public class Product {
         product.description = description;
         return product;
     }
+    public void changeImage(String imageUrl) {
+        this.imageUrl = imageUrl;
+    }
 }
