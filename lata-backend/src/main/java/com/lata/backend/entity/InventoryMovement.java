@@ -50,4 +50,13 @@ public class InventoryMovement {
         movement.note = "Order " + item.getOrder().getId();
         return movement;
     }
+    public static InventoryMovement returned(OrderItem item) {
+        InventoryMovement movement = new InventoryMovement();
+        movement.variant = item.getVariant();
+        movement.orderItem = item;
+        movement.movementType = "return";
+        movement.qtyChange = item.getQuantity();
+        movement.note = "Cancelled order " + item.getOrder().getId();
+        return movement;
+    }
 }

@@ -81,4 +81,12 @@ public class CustomerOrder {
         this.shipPincode = shipPincode;
         this.notes = notes;
     }
+    public void updateStatus(String newStatus) {
+        this.status = newStatus;
+    }
+
+    public void markPaid() {
+        this.paymentStatus = "paid";
+        this.paidAt = Instant.now();
+    }
 }
