@@ -16,6 +16,10 @@ import java.util.*;
 @RequiredArgsConstructor
 public class OrderService {
 
+    // Larger or repeat orders are arranged with the shop directly
+    private static final int MAX_WAITING_ORDERS = 3;
+    private static final int MAX_PIECES_PER_ORDER = 20;
+
     private final CustomerRepository customerRepository;
     private final CustomerOrderRepository orderRepository;
     private final OrderItemRepository itemRepository;
@@ -46,6 +50,18 @@ public class OrderService {
         Customer customer = customerRepository.findByPhone(info.phone())
                 .orElseGet(() -> customerRepository.save(new Customer(
                         info.fullName(), info.phone(), info.email(), request.channel())));
+
+        if (request.items().stream().mapToInt(PlaceOrderRequest.Item::quantity).sum()
+                > MAX_PIECES_PER_ORDER) {
+            throw badRequest("For more than " + MAX_PIECES_PER_ORDER
+                    + " pieces, please contact us on WhatsApp.");
+        }
+
+        if (orderRepository.countByCustomerIdAndStatus(customer.getId(), "pending")
+                >= MAX_WAITING_ORDERS) {
+            throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS,
+                    "You have orders waiting for confirmation. Please contact us on WhatsApp.");
+        }
 
         CustomerOrder newOrder = new CustomerOrder(
                 customer, request.channel(), request.deliveryMethod(),
