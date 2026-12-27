@@ -1,11 +1,12 @@
 import { NavLink } from 'react-router'
+import Icon from './Icon.jsx'
 
 const LINKS = [
-  { to: '/', label: 'Home' },
-  { to: '/designs', label: 'Custom' },
-  { to: '/shop', label: 'Shop' },
-  { to: '/bag', label: 'Bag' },
-  { to: '/account', label: 'Account' },
+  { to: '/', label: 'Home', icon: 'home' },
+  { to: '/designs', label: 'Custom', icon: 'scissors' },
+  { to: '/shop', label: 'Shop', icon: 'hanger' },
+  { to: '/bag', label: 'Bag', icon: 'bag' },
+  { to: '/account', label: 'Account', icon: 'user' },
 ]
 
 function BottomNav() {
@@ -17,9 +18,10 @@ function BottomNav() {
           to={link.to}
           end={link.to === '/'}
           className={({ isActive }) =>
-            `py-4 text-center text-sm font-medium ${isActive ? 'text-berry' : 'text-muted'}`
+            `flex flex-col items-center gap-1 py-2 text-xs font-medium ${isActive ? 'text-berry' : 'text-muted'}`
           }
         >
+          <Icon name={link.icon} className="h-6 w-6" />
           {link.label}
         </NavLink>
       ))}

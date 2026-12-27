@@ -10,6 +10,7 @@ import ProductDetails from "./pages/ProductDetails.jsx";
 import BottomNav from "./components/BottomNav.jsx";
 import Admin from "./pages/Admin.jsx";
 import Account from "./pages/Account.jsx";
+import Icon from "./components/Icon.jsx";
 
 function App() {
   const { count } = useBag();
@@ -23,9 +24,15 @@ function App() {
         </nav>
         <Link
           to="/bag"
-          className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-berry px-3 py-1 text-sm font-medium text-white"
+          className="absolute right-4 top-1/2 -translate-y-1/2 p-1"
+          aria-label={`Bag, ${count} items`}
         >
-          Bag · {count}
+          <Icon name="bag" className="h-7 w-7" />
+          {count > 0 && (
+            <span className="absolute -right-1 -top-1 min-w-5 rounded-full bg-berry px-1 text-center text-xs font-semibold text-white">
+              {count}
+            </span>
+          )}
         </Link>
         <Link className="wordmark" to="/">
           LATA

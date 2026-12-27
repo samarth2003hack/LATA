@@ -1,9 +1,10 @@
 import { Link } from "react-router";
 import { rupees } from "../api.js";
 import { useBag } from "../bag/useBag.js";
+import Icon from "../components/Icon.jsx";
 
 const STEPPER =
-  "h-8 w-8 cursor-pointer rounded-full border border-blush disabled:opacity-40";
+  "flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-blush disabled:opacity-40";
 
 function Bag() {
   const { items, removeItem, changeQuantity } = useBag();
@@ -53,7 +54,7 @@ function Bag() {
                 disabled={item.quantity === 1}
                 aria-label="Decrease quantity"
               >
-                −
+                <Icon name="minus" className="h-4 w-4" />
               </button>
               <span>{item.quantity}</span>
               <button
@@ -62,12 +63,13 @@ function Bag() {
                 disabled={item.quantity === 20}
                 aria-label="Increase quantity"
               >
-                +
+                <Icon name="plus" className="h-4 w-4" />
               </button>
               <button
-                className="ml-auto cursor-pointer text-sm text-berry-dark underline"
+                className="ml-auto flex cursor-pointer items-center gap-1 text-sm text-berry-dark"
                 onClick={() => removeItem(item.key)}
               >
+                <Icon name="trash" className="h-4 w-4" />
                 Remove
               </button>
             </div>
@@ -79,8 +81,12 @@ function Bag() {
         <span>Total</span>
         <span>{rupees(total)}</span>
       </p>
-      <Link className="button mt-4 w-full text-center" to="/checkout">
+      <Link
+        className="button mt-4 inline-flex w-full items-center justify-center gap-2"
+        to="/checkout"
+      >
         Proceed to checkout
+        <Icon name="arrow" />
       </Link>
     </>
   );
