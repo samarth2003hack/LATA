@@ -5,6 +5,7 @@ import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import org.springframework.data.jpa.repository.Modifying;
 
 import java.util.List;
 
@@ -27,4 +28,14 @@ public interface ProductVariantRepository extends JpaRepository<ProductVariant, 
                                 @Param("size") String size,
                                 @Param("color") String color,
                                 @Param("inStockOnly") boolean inStockOnly);
+    @Modifying
+    @Query("""
+            update ProductVariant v
+            set v.stockQty = v.stockQty - :quantity
+            where v.id = :id
+              and v.active = true
+              and v.stockQty >= :quantity
+            """)
+    int reserveStock(@Param("id") Long id,
+                     @Param("quantity") int quantity);
 }
