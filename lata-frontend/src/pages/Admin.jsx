@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { adminFetch, basicAuth, rupees } from "../api.js";
 import OrderDetails from "../components/OrderDetails.jsx";
-import DesignPhotos from "../components/DesignPhotos.jsx";
+import PhotoList from "../components/PhotoList.jsx";
 import StockManager from "../components/StockManager.jsx";
 import AddDesign from "../components/AddDesign.jsx";
 import EditDesigns from "../components/EditDesigns.jsx";
@@ -117,7 +117,14 @@ function Admin() {
         auth={auth}
         onCreated={() => setDesignsVersion((v) => v + 1)}
       />
-      <DesignPhotos key={designsVersion} auth={auth} />
+      <PhotoList
+        key={`design-photos-${designsVersion}`}
+        auth={auth}
+        title="Design photos"
+        path="/api/designs"
+        idField="designCode"
+        nameField="title"
+      />
       <EditDesigns
         auth={auth}
         version={designsVersion}
@@ -127,7 +134,15 @@ function Admin() {
         auth={auth}
         onStockChanged={() => setStockVersion((v) => v + 1)}
       />
-      <StockManager key={stockVersion} auth={auth} />
+      <PhotoList
+        key={`product-photos-${stockVersion}`}
+        auth={auth}
+        title="Product photos"
+        path="/api/admin/products"
+        idField="id"
+        nameField="name"
+      />
+      <StockManager key={`stock-${stockVersion}`} auth={auth} />
       {error && (
         <p className="mb-3 text-berry-dark" role="alert">
           {error}
