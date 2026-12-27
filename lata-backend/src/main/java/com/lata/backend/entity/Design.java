@@ -61,4 +61,12 @@ public class Design {
         design.featured = featured;
         return design;
     }
+    public void update(String title, String description, BigDecimal priceInr,
+                       boolean featured, boolean active) {
+        this.title = title;
+        this.description = description;
+        this.priceInr = priceInr;
+        this.featured = featured;
+        this.active = active;
+    }
 }

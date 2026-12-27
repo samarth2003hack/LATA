@@ -11,6 +11,8 @@ import org.springframework.http.HttpStatus;
 
 import java.io.IOException;
 import java.util.Map;
+import com.lata.backend.dto.DesignUpdate;
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/admin/designs")
@@ -35,5 +37,15 @@ public class AdminDesignController {
                                            @RequestParam("file") MultipartFile file)
             throws IOException {
         return Map.of("imageUrl", images.saveImage(code, file));
+    }
+    @GetMapping
+    public List<DesignAdminService.AdminDesign> list() {
+        return designs.list();
+    }
+
+    @PatchMapping("/{code}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void update(@PathVariable String code, @Valid @RequestBody DesignUpdate request) {
+        designs.update(code, request);
     }
 }
