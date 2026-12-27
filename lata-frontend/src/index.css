@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+/* Lets Tailwind use your colours: bg-berry, text-ink, font-serif */
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-blush: var(--blush);
+  --color-berry: var(--berry);
+  --color-berry-dark: var(--berry-dark);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --font-serif: var(--serif);
+  --font-sans: var(--sans);
+}
+:root {
+  --canvas: #fdf5f7;
+  --blush: #f8dce4;
+  --white: #ffffff;
+  --berry: #c84b7a;
+  --berry-dark: #a93863;
+  --ink: #2a151d;
+  --muted: #7a6269;
+
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Inter', system-ui, sans-serif;
+  --radius: 16px;
+}
+
+@layer components {
+
+h1 { font-size: 2rem; }
+h3 { font-size: 1.15rem; }
+h1, h3 { font-weight: 700; }
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--sans);
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  line-height: 1.15;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  padding: 12px;
+  text-align: center;
+  background: var(--white);
+  border-bottom: 1px solid var(--blush);
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+.hero {
+  background: var(--blush);
+  border-radius: var(--radius);
+  padding: 48px 24px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+
+.hero p {
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.button {
+  font: 600 0.95rem var(--sans);
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid var(--berry);
+  background: var(--berry);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--berry-dark);
+}
+
+.button.outline {
+  background: transparent;
+  color: var(--berry-dark);
+}
+
+.button.outline:hover {
+  background: var(--white);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.button {
+  display: inline-block;
+}
+
+a.button:not(.outline) {
+  color: var(--white);
+}
+.page-title {
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--blush);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card-image {
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  background: var(--blush);
+  color: var(--berry-dark);
+  font: 600 1.4rem var(--serif);
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 12px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.price {
+  font-weight: 600;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  font: 500 0.85rem var(--sans);
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--blush);
+  background: var(--white);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.chip.active {
+  background: var(--berry);
+  border-color: var(--berry);
+  color: var(--white);
+}
+.details {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 700px) {
+  .details {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+}
+
+.details .card-image {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.price.big {
+  font-size: 1.4rem;
+  margin: 8px 0 16px;
+}
+}
