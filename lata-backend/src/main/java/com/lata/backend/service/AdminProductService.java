@@ -12,6 +12,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.IOException;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -23,6 +25,7 @@ public class AdminProductService {
     private final ProductRepository products;
     private final ProductVariantRepository variants;
     private final InventoryMovementRepository movements;
+    private final ImageStorage storage;
 
     public record NewProduct(
             @NotBlank @Size(max = 100) String name,
@@ -66,5 +69,14 @@ public class AdminProductService {
         if (request.stockQty() > 0) {
             movements.save(InventoryMovement.restock(variant, request.stockQty()));
         }
+    }
+    @Transactional
+    public String saveImage(Long productId, MultipartFile file) throws IOException {
+        Product product = products.findById(productId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Product not found"));
+
+        product.changeImage(storage.save("products", file));
+        return product.getImageUrl();
     }
 }

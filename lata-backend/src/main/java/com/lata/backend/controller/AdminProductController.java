@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 import java.util.Map;
+import org.springframework.http.MediaType;
+import org.springframework.web.multipart.MultipartFile;
+import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/admin/products")
@@ -32,5 +35,11 @@ public class AdminProductController {
     public void addVariant(@PathVariable Long id,
                            @Valid @RequestBody AdminProductService.NewVariant request) {
         products.addVariant(id, request);
+    }
+    @PostMapping(value = "/{id}/image", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public Map<String, String> uploadImage(@PathVariable Long id,
+                                           @RequestParam("file") MultipartFile file)
+            throws IOException {
+        return Map.of("imageUrl", products.saveImage(id, file));
     }
 }
