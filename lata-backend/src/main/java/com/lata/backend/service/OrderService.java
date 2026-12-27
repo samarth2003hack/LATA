@@ -28,18 +28,31 @@ public class OrderService {
     public record PlacedOrder(Long orderId, String status,
                               String paymentMethod, BigDecimal totalInr) {}
 
+    // Guest checkout
     @Transactional
     public PlacedOrder placeOrder(PlaceOrderRequest request) {
+        return create(request, null);
+    }
+
+    // Signed-in checkout: accountId comes from the verified token, never from the request
+    @Transactional
+    public PlacedOrder placeOrder(PlaceOrderRequest request, String accountId) {
+        return create(request, accountId);
+    }
+
+    private PlacedOrder create(PlaceOrderRequest request, String accountId) {
         PlaceOrderRequest.CustomerInfo info = request.customer();
 
         Customer customer = customerRepository.findByPhone(info.phone())
                 .orElseGet(() -> customerRepository.save(new Customer(
                         info.fullName(), info.phone(), info.email(), request.channel())));
 
-        CustomerOrder order = orderRepository.save(new CustomerOrder(
+        CustomerOrder newOrder = new CustomerOrder(
                 customer, request.channel(), request.deliveryMethod(),
                 request.shipAddressLine(), request.shipCity(),
-                request.shipPincode(), request.notes()));
+                request.shipPincode(), request.notes());
+        newOrder.assignAccount(accountId);
+        CustomerOrder order = orderRepository.save(newOrder);
 
         Map<String, MeasurementProfile> profiles = new HashMap<>();
         BigDecimal total = BigDecimal.ZERO;

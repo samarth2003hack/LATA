@@ -9,6 +9,7 @@ import Checkout from "./pages/Checkout.jsx";
 import ProductDetails from "./pages/ProductDetails.jsx";
 import BottomNav from "./components/BottomNav.jsx";
 import Admin from "./pages/Admin.jsx";
+import Account from "./pages/Account.jsx";
 
 function App() {
   const { count } = useBag();
@@ -18,6 +19,7 @@ function App() {
         <nav className="absolute left-4 top-1/2 hidden -translate-y-1/2 gap-4 text-sm font-medium md:flex">
           <Link to="/designs">Bridal &amp; Custom</Link>
           <Link to="/shop">Shop</Link>
+          <Link to="/account">Account</Link>
         </nav>
         <Link
           to="/bag"
@@ -40,6 +42,7 @@ function App() {
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/shop/:id" element={<ProductDetails />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/account" element={<Account />} />
         </Routes>
       </main>
       <BottomNav />
